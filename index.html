@@ -23,6 +23,7 @@
         }
         body.dialog-open { overflow: hidden; }
         header {
+            position: relative;
             max-width: 1200px;
             margin: 0 auto;
             padding: 60px 0 40px;
@@ -37,6 +38,44 @@
             text-transform: uppercase;
         }
         header p { color: var(--text-muted); letter-spacing: 1px; }
+        .menu { position: absolute; top: 20px; right: 0; z-index: 2; }
+        .menu-toggle {
+            display: flex;
+            width: 44px;
+            height: 44px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            cursor: pointer;
+        }
+        .menu-toggle span { display: block; width: 20px; height: 2px; background: var(--text-main); }
+        .menu-options {
+            position: absolute;
+            top: 52px;
+            right: 0;
+            display: none;
+            min-width: 190px;
+            padding: 8px 0;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+            text-align: left;
+        }
+        .menu-options.is-open { display: flex; flex-direction: column; }
+        .menu-options button {
+            width: 100%;
+            padding: 11px 16px;
+            border: 0;
+            background: #fff;
+            color: var(--text-main);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+        .menu-options button:hover, .menu-options button:focus-visible { background: #f5f5f5; }
         main {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -153,8 +192,9 @@
         }
         @media (max-width: 700px) {
             body { padding: 0 14px; }
-            header { padding-top: 40px; }
+            header { padding-top: 60px; }
             header h1 { font-size: 1.8rem; }
+            .menu { top: 8px; right: 0; }
             main { grid-template-columns: 1fr; }
             .artwork-dialog { width: 100vw; max-height: 100dvh; height: 100dvh; }
             .detail-layout { display: block; }
@@ -167,6 +207,16 @@
 </head>
 <body>
     <header>
+        <nav class="menu" aria-label="Shop categories">
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open shop categories" aria-expanded="false" aria-controls="menu-options">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="menu-options" id="menu-options" aria-hidden="true">
+                <button type="button">Original paintings</button>
+                <button type="button">Prints</button>
+                <button type="button">Tees</button>
+            </div>
+        </nav>
         <h1>suv / d_dkilua</h1>
         <p>Original Artwork &amp; Art Prints</p>
     </header>
@@ -254,6 +304,29 @@
     </footer>
 
     <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuOptions = document.getElementById('menu-options');
+
+        function setMenuOpen(isOpen) {
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Close shop categories' : 'Open shop categories');
+            menuOptions.classList.toggle('is-open', isOpen);
+            menuOptions.setAttribute('aria-hidden', String(!isOpen));
+        }
+
+        menuToggle.addEventListener('click', () => {
+            setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+        });
+        menuOptions.querySelectorAll('button').forEach((option) => {
+            option.addEventListener('click', () => setMenuOpen(false));
+        });
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('.menu')) setMenuOpen(false);
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') setMenuOpen(false);
+        });
+
         const artworkDialog = document.getElementById('artwork-dialog');
         const orderForm = document.getElementById('order-form');
         const purchaseButton = document.getElementById('show-order-form');
