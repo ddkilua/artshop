@@ -201,12 +201,11 @@
             </div>
         </article>
 
-        <article class="art-item">
-            <div class="image-wrapper"><img src="850582611_1620652452844767_6950655938333893360_n%20(1).jpg" alt="Watercolor artwork"></div>
+        <article class="art-item" data-artwork-detail tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Artwork Title Three details">
             <div class="art-details">
                 <h2 class="title">Artwork Title Three</h2>
                 <p class="specs">Watercolor on Paper • 9&quot; x 12&quot; • 2025</p>
-                <div class="price-row"><span class="price" style="text-decoration: line-through; color: #999;">$150.00</span><button class="action-btn sold-out" type="button" disabled>Sold Out</button></div>
+                <div class="price-row"><span class="price" style="text-decoration: line-through; color: #999;">$150.00</span><span class="action-btn" aria-hidden="true">View artwork</span></div>
             </div>
         </article>
     </main>
@@ -266,8 +265,13 @@
             const specs = card.querySelector('.specs').textContent.trim();
             const price = card.querySelector('.price').textContent.trim();
 
-            document.getElementById('detail-image').src = image.src;
-            document.getElementById('detail-image').alt = image.alt;
+            if (image) {
+                document.getElementById('detail-image').src = image.src;
+                document.getElementById('detail-image').alt = image.alt;
+            } else {
+                document.getElementById('detail-image').removeAttribute('src');
+                document.getElementById('detail-image').alt = '';
+            }
             document.getElementById('detail-title').textContent = title;
             document.getElementById('detail-specs').textContent = specs;
             document.getElementById('detail-price').textContent = price;
