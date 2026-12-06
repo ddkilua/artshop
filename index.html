@@ -28,6 +28,10 @@
             padding: 0 20px;
         }
 
+        body.dialog-open {
+            overflow: hidden;
+        }
+
         /* Site Header */
         header {
             max-width: 1200px;
@@ -67,6 +71,15 @@
             background: #ffffff;
         }
 
+        .art-item[data-artwork-detail] {
+            cursor: pointer;
+        }
+
+        .art-item[data-artwork-detail]:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 6px;
+        }
+
         .image-wrapper {
             width: 100%;
             background-color: #f9f9f9;
@@ -78,7 +91,6 @@
             justify-content: center;
         }
 
-        /* Keeps images uniform. Edit height or aspect-ratio as needed */
         .image-wrapper img {
             max-width: 100%;
             max-height: 450px;
@@ -120,14 +132,18 @@
 
         /* Action / Purchase Button */
         .action-btn {
+            display: inline-block;
             background-color: var(--accent-color);
             color: #ffffff;
             border: 1px solid var(--accent-color);
             padding: 10px 20px;
+            font: inherit;
             font-size: 0.9rem;
             font-weight: 500;
             letter-spacing: 1px;
             cursor: pointer;
+            text-align: center;
+            text-decoration: none;
             text-transform: uppercase;
             transition: all 0.2s ease;
         }
@@ -143,9 +159,129 @@
             border: 1px solid #e0e0e0;
             cursor: not-allowed;
         }
+
         .sold-out:hover {
             background-color: #f5f5f5;
             color: #999999;
+        }
+
+        /* Full-screen artwork detail view */
+        .artwork-dialog {
+            width: min(1100px, calc(100vw - 32px));
+            max-width: none;
+            max-height: calc(100dvh - 32px);
+            margin: auto;
+            padding: 0;
+            border: 0;
+            color: var(--text-main);
+            background: var(--bg-color);
+            overflow: auto;
+        }
+
+        .artwork-dialog::backdrop {
+            background: rgb(0 0 0 / 82%);
+        }
+
+        .dialog-close {
+            position: sticky;
+            z-index: 1;
+            top: 12px;
+            float: right;
+            margin: 12px 12px -52px 0;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            background: #fff;
+            color: #111;
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .detail-layout {
+            min-height: 600px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+        }
+
+        .detail-image {
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+            background: #f7f7f7;
+        }
+
+        .detail-image img {
+            display: block;
+            max-width: 100%;
+            max-height: calc(100dvh - 96px);
+            object-fit: contain;
+        }
+
+        .detail-info {
+            align-self: center;
+            padding: 48px 36px;
+        }
+
+        .detail-info .title {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .detail-info .price {
+            display: block;
+            margin: 20px 0;
+        }
+
+        .order-form {
+            display: none;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .order-form.is-visible {
+            display: block;
+        }
+
+        .order-form label {
+            display: block;
+            margin: 14px 0 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .order-form input,
+        .order-form textarea,
+        .order-form select {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 0;
+            background: #fff;
+            color: var(--text-main);
+            font: inherit;
+        }
+
+        .order-form textarea {
+            min-height: 88px;
+            resize: vertical;
+        }
+
+        .order-form .action-btn {
+            width: 100%;
+            margin-top: 18px;
+        }
+
+        .form-note {
+            margin-top: 10px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
         }
 
         /* Footer styling */
@@ -158,76 +294,135 @@
             border-top: 1px solid var(--border-color);
             padding-top: 30px;
         }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 0 14px;
+            }
+
+            main {
+                grid-template-columns: 1fr;
+            }
+
+            .artwork-dialog {
+                width: 100vw;
+                max-height: 100dvh;
+                height: 100dvh;
+            }
+
+            .detail-layout {
+                display: block;
+            }
+
+            .detail-image {
+                min-height: 45vh;
+                height: 50vh;
+                padding: 24px;
+            }
+
+            .detail-image img {
+                max-height: 100%;
+            }
+
+            .detail-info {
+                padding: 28px 24px 40px;
+            }
+
+            .detail-info .title {
+                font-size: 1.6rem;
+            }
+        }
     </style>
 </head>
 <body>
-
-    <!-- Header Block -->
     <header>
         <h1>suv / d_dkilua</h1>
-        <p>Original Artwork & Art Prints</p>
+        <p>Original Artwork &amp; Art Prints</p>
     </header>
 
-    <!-- Main Shop Grid -->
     <main>
-
-        <!-- Item 1: Available Artwork -->
         <article class="art-item">
             <div class="image-wrapper">
-                <!-- Replace src with your image path (e.g., "images/painting1.jpg") -->
-                <img src="https://placeholder.com" alt="Artwork Title Three">
+                <img src="https://placeholder.com" alt="Tiger en furies artwork">
             </div>
             <div class="art-details">
                 <h2 class="title">tiger en furies</h2>
-                <p class="specs">Acrylic on Canvas • 24" x 36" • 2026</p>
+                <p class="specs">Acrylic on Canvas • 24&quot; x 36&quot; • 2026</p>
                 <div class="price-row">
                     <span class="price">$5.00</span>
-                    <!-- Swap this button out for Stripe/PayPal code when ready -->
-                    <button class="action-btn">Purchase</button>
+                    <button class="action-btn" type="button">Purchase</button>
                 </div>
             </div>
         </article>
-<article class="art-item">
-    <div class="image-wrapper">
-        <!-- Linked directly to your horizontal rectangle image -->
-       <img src="roadcrash.jpg" alt="Road Crash Painting">
-    </div>
-    <div class="art-details">
-        <h2 class="title">Road Crash</h2>
-        <p class="specs">Acrylic on Canvas • 16" x 20" • 2026</p>
-        <div class="price-row">
-            <span class="price">$300.00</span>
-            <button class="action-btn">Purchase</button>
-        </div>
-    </div>
-</article>
 
-        <!-- Item 2: Available Artwork -->
         <article class="art-item">
-    <div class="image-wrapper">
-        <img src="PUT-THE-EXACT-BUBBLE-BRAIN-IMAGE-FILENAME-HERE.jpg" alt="Bubble brain">
-    </div>
+            <div class="image-wrapper">
+                <img src="roadcrash.jpg" alt="Road Crash Painting">
+            </div>
+            <div class="art-details">
+                <h2 class="title">Road Crash</h2>
+                <p class="specs">Acrylic on Canvas • 16&quot; x 20&quot; • 2026</p>
+                <div class="price-row">
+                    <span class="price">$300.00</span>
+                    <button class="action-btn" type="button">Purchase</button>
+                </div>
+            </div>
+        </article>
 
-    <div class="art-details">
-        <h2 class="title">Bubble brain</h2>
-        <p class="specs">Acrylic markers on Paper • 12" x 16" • 2026</p>
+        <article class="art-item" data-artwork-detail tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Bubble brain artwork details">
+            <div class="image-wrapper">
+                <img src="PUT-THE-EXACT-BUBBLE-BRAIN-IMAGE-FILENAME-HERE.jpg" alt="Bubble brain">
+            </div>
+            <div class="art-details">
+                <h2 class="title">Bubble brain</h2>
+                <p class="specs">Acrylic markers on Paper • 12&quot; x 16&quot; • 2026</p>
+                <div class="price-row">
+                    <span class="price">$3.00</span>
+                    <span class="action-btn" aria-hidden="true">View artwork</span>
+                </div>
+            </div>
+        </article>
 
-        <div class="price-row">
-            <span class="price">$3.00</span>
+        <article class="art-item">
+            <div class="image-wrapper">
+                <img src="850582611_1620652452844767_6950655938333893360_n%20(1).jpg" alt="Watercolor artwork">
+            </div>
+            <div class="art-details">
+                <h2 class="title">Artwork Title Three</h2>
+                <p class="specs">Watercolor on Paper • 9&quot; x 12&quot; • 2025</p>
+                <div class="price-row">
+                    <span class="price" style="text-decoration: line-through; color: #999;">$150.00</span>
+                    <button class="action-btn sold-out" type="button" disabled>Sold Out</button>
+                </div>
+            </div>
+        </article>
+    </main>
 
-            <details>
-                <summary class="action-btn">Purchase</summary>
-                <form action="https://formsubmit.co/suvanashresthha@gmail.com" method="POST">
+    <dialog class="artwork-dialog" id="bubble-brain-dialog" aria-labelledby="bubble-brain-title">
+        <button class="dialog-close" type="button" aria-label="Close artwork details">&times;</button>
+        <div class="detail-layout">
+            <div class="detail-image">
+                <img src="PUT-THE-EXACT-BUBBLE-BRAIN-IMAGE-FILENAME-HERE.jpg" alt="Bubble brain, acrylic markers on paper">
+            </div>
+            <section class="detail-info">
+                <h2 class="title" id="bubble-brain-title">Bubble brain</h2>
+                <p class="specs">Acrylic markers on Paper • 12&quot; x 16&quot; • 2026</p>
+                <span class="price">$3.00</span>
+                <button class="action-btn" id="show-order-form" type="button">Purchase</button>
+
+                <form class="order-form" id="bubble-brain-order" action="https://formsubmit.co/suvanashresthha@gmail.com" method="POST">
                     <input type="hidden" name="_subject" value="Bubble brain order">
+                    <input type="hidden" name="artwork" value="Bubble brain">
+                    <input type="hidden" name="price" value="$3.00">
 
-                    <label>Full name</label>
-                    <input type="text" name="full_name" required>
+                    <label for="full-name">Full name</label>
+                    <input id="full-name" type="text" name="full_name" autocomplete="name" required>
 
-                    <label>Location or address</label>
-                    <textarea name="location" required></textarea>
+                    <label for="location">Location or address</label>
+                    <textarea id="location" name="location" autocomplete="street-address" required></textarea>
 
-                    <label>Payment method</label>
-                    <select name="payment_method" required>
+                    <label for="payment-method">Payment method</label>
+                    <select id="payment-method" name="payment_method" required>
                         <option value="">Choose one</option>
                         <option>PayPal</option>
                         <option>Bank transfer</option>
@@ -235,32 +430,46 @@
                     </select>
 
                     <button class="action-btn" type="submit">Send order</button>
+                    <p class="form-note">Your order request will be sent to the artist. Payment is arranged separately.</p>
                 </form>
-            </details>
+            </section>
         </div>
-    </div>
-</article>
-        <!-- Item 3: Sold Artwork Example -->
-        <article class="art-item">
-            <div class="image-wrapper">
-                <img src="850582611_1620652452844767_6950655938333893360_n%20(1).jpg" alt="Artwork">
-            </div>
-            <div class="art-details">
-                <h2 class="title">Artwork Title Three</h2>
-                <p class="specs">Watercolor on Paper • 9" x 12" • 2025</p>
-                <div class="price-row">
-                    <span class="price" style="text-decoration: line-through; color: #999;">$150.00</span>
-                    <button class="action-btn sold-out" disabled>Sold Out</button>
-                </div>
-            </div>
-        </article>
+    </dialog>
 
-    </main>
-
-    <!-- Footer Block -->
     <footer>
         <p>&copy; 2026 Artist Name. All Rights Reserved. For inquiries, email: suvanashresthha@gmail.com</p>
     </footer>
 
+    <script>
+        const artworkCard = document.querySelector('[data-artwork-detail]');
+        const artworkDialog = document.getElementById('bubble-brain-dialog');
+        const orderForm = document.getElementById('bubble-brain-order');
+        const purchaseButton = document.getElementById('show-order-form');
+        const closeButton = artworkDialog.querySelector('.dialog-close');
+
+        function openArtwork() {
+            artworkDialog.showModal();
+            document.body.classList.add('dialog-open');
+        }
+
+        artworkCard.addEventListener('click', openArtwork);
+        artworkCard.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openArtwork();
+            }
+        });
+
+        purchaseButton.addEventListener('click', () => {
+            orderForm.classList.add('is-visible');
+            purchaseButton.hidden = true;
+            document.getElementById('full-name').focus();
+        });
+
+        closeButton.addEventListener('click', () => artworkDialog.close());
+        artworkDialog.addEventListener('close', () => {
+            document.body.classList.remove('dialog-open');
+        });
+    </script>
 </body>
 </html>
